@@ -1,0 +1,47 @@
+Redis -> Remote dictionary server.  Instead of reading/writing data to disk (slow), Redis keeps everything in RAM (extremely fast). This makes it one of the fastest data stores available.
+
+Redis is an in-memory data store used mainly for caching — it stores data in RAM instead of disk, so reads and writes are extremely fast.
+
+Redis and a normal database work together
+User requests data
+        ↓
+Check Redis first (cache)
+        ↓
+Found? → Return instantly ✅
+        ↓
+Not found? → Go to main database
+        ↓
+Store result in Redis for next time
+        ↓
+Return to user
+
+# In-Memory means all data lives in RAM while the server is running.
+
+# RAM is faster than the disk because data is accessed electronically, no moving parts in RAM where as data has to be physically located and read.
+
+# Caching is saving the result of something expensive so you don't have to do it again.
+
+
+--------------Redis Data Structures------------------
+
+Strings -> SET, GET, MSET, MGET
+
+Lists -> LPUSH, RPUSH, LRANGE (retrieve elements from specific range), LPOP, RPOP
+
+Sets -> SADD (ADD elements to the set), SMEMBERS (RETRIEVE ALL ELEMENTS OF THE SET),
+SISMEMBER (an element exist in the set or not),
+SREM (remove one or more items from the set);
+
+Sorted Sets -> ZADD, ZRANGE, ZRANK, ZREM
+
+Hashes -> HSET, HGET, HGETALL, HDEL
+
+## Pipelining -> Pipelining is sending multiple commands to Redis at once without waiting for each one's response individually.
+
+Without pipelining:
+Send letter 1 → wait for reply → send letter 2 → wait for reply → send letter 3
+
+With pipelining:
+Stuff all 3 letters in one envelope → send once → get all replies back together
+
+## Transaction means a group of commands that execute as all or nothing. Core idea is : either every command succeeds together, or none of them apply.
